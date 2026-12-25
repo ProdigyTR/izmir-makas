@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İzmir Makas</title>
+<meta name="description" content="Gerçek İzmir yollarında, gerçek trafikte çevrimiçi makas ve yarış oyunu.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="gl" tabindex="-1"></canvas>
+
+<div id="load" class="full">
+  <div class="load-sign"><b>İzmir Makas</b><span id="loadMsg">Yollar yükleniyor</span></div>
+  <div class="lane"><i id="loadBar"></i></div>
+</div>
+
+<div id="menu" class="full hide">
+  <header class="gantry">
+    <i class="post l"></i><i class="post r"></i><i class="beam"></i>
+    <nav class="signs" id="tabs">
+      <button class="sign green on" data-tab="car"><small>Garaj</small><b>Aracını seç</b></button>
+      <button class="sign blue" data-tab="race"><small>Yarış</small><b>3 güzergâh</b></button>
+      <button class="sign blue" data-tab="board"><small>Rekorlar</small><b>En iyi süreler</b></button>
+      <button class="sign white" data-tab="set"><small>Ayarlar</small><b>Kontrol ve görüntü</b></button>
+    </nav>
+  </header>
+  <section id="pCar" class="pane">
+    <div class="car-id"><h1 id="cName"></h1><p id="cSub"></p><dl id="cSpec"></dl></div>
+    <div class="car-opt">
+      <div class="row"><label for="uName">Sürücü adın</label><input id="uName" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Adını yaz"></div>
+      <div class="row"><span class="lab">Renk</span><div id="cCol" class="sw" role="group" aria-label="Renk"></div></div>
+      <div class="row"><span class="lab">Boya</span><div id="cFin" class="seg" role="group" aria-label="Boya"></div></div>
+      <div class="row"><label for="cSpot">Başlangıç yeri</label><select id="cSpot"></select></div>
+    </div>
+    <div class="strip"><div id="cCls" class="cls" role="group" aria-label="Sınıf"></div><div id="cList" class="cars"></div></div>
+  </section>
+  <section id="pRace" class="pane panel hide"></section>
+  <section id="pBoard" class="pane panel hide"></section>
+  <section id="pSet" class="pane panel hide"></section>
+  <footer class="go"><span id="online"></span><button id="play" class="btn yellow">Yola çık</button></footer>
+</div>
+
+<div id="hud" class="full hide">
+  <div id="street" class="street"><div class="plate"><b id="stName"></b><span id="stRef"></span></div><div id="limit" class="limit"></div></div>
+  <div id="rank" class="rank"></div>
+  <div id="score" class="score"><b id="scV">0</b><span id="scB"></span></div>
+  <div id="prog" class="prog hide"></div>
+  <div id="turn" class="turn hide"></div>
+  <div id="pop" class="pop" aria-live="polite"></div>
+  <div id="big" class="big"></div>
+  <div id="warn" class="warn hide"></div>
+  <div class="left"><div id="chat" class="chat"></div><input id="chatIn" class="hide" maxlength="140" placeholder="Mesaj yaz, Enter ile gönder" autocomplete="off"><canvas id="mini" width="460" height="460"></canvas></div>
+  <canvas id="gauge" width="560" height="400"></canvas>
+  <div id="steer" class="steer"><i></i></div>
+  <div id="tags"></div>
+  <div id="net" class="net"></div>
+  <div id="tch" class="tch hide"></div>
+</div>
+<div id="speedfx" class="full"></div>
+<div id="flash" class="full"></div>
+
+<div id="mapW" class="full hide"><canvas id="bigmap"></canvas><div class="map-top"><b>İzmir haritası</b><span>Hedef seçmek için haritaya tıkla. Sürükle: kaydır, tekerlek: yakınlaştır.</span><button class="btn small" id="mapX">Kapat</button></div><div id="mapCard" class="card hide"></div><div class="attr">Yol verisi © OpenStreetMap katkıcıları (ODbL)</div></div>
+
+<div id="pause" class="full hide"><div class="sheet"><h2>Mola</h2><button class="btn yellow" data-a="resume">Devam et</button><button class="btn" data-a="reset">Yola geri koy</button><button class="btn hide" id="pQuit" data-a="quit">Yarıştan çık</button><button class="btn hide" id="pStop" data-a="stoptrip">Yolculuğu bitir</button><button class="btn" data-a="map">Harita ve hedef</button><button class="btn" data-a="race">Yarışlar</button><button class="btn" data-a="garage">Garaj</button><button class="btn" data-a="set">Ayarlar</button><button class="btn" data-a="full">Tam ekran</button><div id="pauseSpots"></div><div class="keys" id="keys"></div></div></div>
+<div id="over" class="full hide"><div class="sheet wide" id="overIn"></div></div>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

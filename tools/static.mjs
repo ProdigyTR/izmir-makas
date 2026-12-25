@@ -1,0 +1,5 @@
+// Geliştirme için statik sunucu: node tools/static.mjs 8101
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'); const MAP = [['/vendor/three/', 'node_modules/three/build/'], ['/vendor/addons/', 'node_modules/three/examples/jsm/'], ['/shared/', 'shared/'], ['/', 'public/']];
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png' };
+http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; for (const [a, b] of MAP) if (u.startsWith(a)) { const f = path.join(ROOT, b, u.slice(a.length)); if (!f.startsWith(ROOT) || !fs.existsSync(f)) break; r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); return r.end(fs.readFileSync(f)); } r.writeHead(404); r.end(); }).listen(+process.argv[2] || 8101, '127.0.0.1');

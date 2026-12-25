@@ -1,0 +1,19 @@
+{
+  "name": "izmir-makas",
+  "version": "1.0.0",
+  "description": "İzmir otobanlarında çok oyunculu trafik ve yarış oyunu (Three.js)",
+  "type": "module",
+  "main": "server/index.mjs",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "build-map": "node tools/build-map.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  }
+}

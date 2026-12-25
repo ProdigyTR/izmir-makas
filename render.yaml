@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: izmir-makas
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true

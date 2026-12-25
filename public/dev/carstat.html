@@ -1,0 +1,5 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script><script type="module">
+const { MODEL_IDS, createCarVisual, getTrafficParts, dbgBuild } = await import('/js/carmodel.js'); const { CAR } = await import('/shared/cars.js');
+for (const id of MODEL_IDS) { const o = [id]; if (CAR[id]) for (const q of [0, 1]) { const m = dbgBuild(id, q); o.push('q' + q + ' ' + Object.entries(m.b).map(([k, b]) => k + ':' + b.tris).join(' ')); const v = createCarVisual(id, { quality: q }); const s = v.stats(); o.push('TOP ' + s.tris + ' ciz ' + s.draws + ' tek ' + m.wg.map(g => g.L.index.count / 3 + (g.cL ? g.cL.index.count / 3 : 0)).join('/')); } for (const l of [1, 2]) o.push('t' + l + ' ' + getTrafficParts(id, l).map(p => p.role + ':' + p.geometry.index.count / 3).join(' ') + ' = ' + getTrafficParts(id, l).reduce((a, p) => a + p.geometry.index.count / 3, 0)); console.log(o.join(' | ')); }
+window.READY = 1;
+</script>
